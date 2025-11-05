@@ -14,39 +14,39 @@ export function Hero() {
         </div>
 
         <h1 className="text-5xl md:text-7xl font-bold text-foreground leading-tight">
-          Your Gateway to
+          Unified AI Intelligence
           <span className="block bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Advanced AI
+            Platform
           </span>
         </h1>
 
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Access the best AI models including Google Gemini and OpenAI GPT-5 in one unified platform. 
-          Get intelligent responses, research capabilities, and more.
+          Combining fluid intelligence (creative problem-solving) and crystallized intelligence (knowledge-based tasks) 
+          with capabilities from 25+ leading AI tools in one powerful platform.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto pt-8">
           <div className="bg-card border border-border rounded-lg p-6 hover:border-primary/50 transition-all duration-300">
             <Brain className="h-10 w-10 text-primary mb-4 mx-auto" />
-            <h3 className="font-semibold text-lg mb-2 text-foreground">Multiple Models</h3>
+            <h3 className="font-semibold text-lg mb-2 text-foreground">Fluid Intelligence</h3>
             <p className="text-sm text-muted-foreground">
-              Switch between Gemini and GPT-5 models for optimal results
+              Creative problem-solving: code generation, UI design, presentations, and more
             </p>
           </div>
 
           <div className="bg-card border border-border rounded-lg p-6 hover:border-primary/50 transition-all duration-300">
             <Zap className="h-10 w-10 text-accent mb-4 mx-auto" />
-            <h3 className="font-semibold text-lg mb-2 text-foreground">Real-time Streaming</h3>
+            <h3 className="font-semibold text-lg mb-2 text-foreground">Crystallized Intelligence</h3>
             <p className="text-sm text-muted-foreground">
-              Get instant responses with streaming for natural conversations
+              Knowledge-based: documentation, templates, design systems, and best practices
             </p>
           </div>
 
           <div className="bg-card border border-border rounded-lg p-6 hover:border-primary/50 transition-all duration-300">
             <Sparkles className="h-10 w-10 text-primary mb-4 mx-auto" />
-            <h3 className="font-semibold text-lg mb-2 text-foreground">Smart Integration</h3>
+            <h3 className="font-semibold text-lg mb-2 text-foreground">25+ AI Tools Unified</h3>
             <p className="text-sm text-muted-foreground">
-              Seamlessly integrated research and conversational AI
+              GitHub Copilot, V0, Gamma, Framer, Figma AI, and many more in one interface
             </p>
           </div>
         </div>
