@@ -1,73 +1,37 @@
-# Welcome to your project
+# Deep Learn Stream
 
-## Project info
+A Vite, React, and TypeScript AI application using Firebase Hosting and Firebase Cloud Functions. Supabase and Cloudflare are not used by the active application.
 
-**URL**: https://lovable.dev/projects/8f47e867-d68d-430d-865d-71ac09a7bba8
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/8f47e867-d68d-430d-865d-71ac09a7bba8) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Local development
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Start the Firebase emulator:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+npm install -g firebase-tools
+cd functions && npm install && cd ..
+firebase emulators:start --only functions,hosting
+```
 
-**Use GitHub Codespaces**
+Set the AI gateway key as a Firebase secret:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```sh
+firebase functions:secrets:set LOVABLE_API_KEY
+```
 
-## What technologies are used for this project?
+## Firebase deployment
 
-This project is built with:
+```sh
+npm install
+cd functions && npm install && cd ..
+npm run build
+firebase use --add
+firebase functions:secrets:set LOVABLE_API_KEY
+firebase deploy --only functions,hosting
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/8f47e867-d68d-430d-865d-71ac09a7bba8) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Firebase Hosting rewrites `/api/ai-chat`, `/api/generate-image`, and `/api/edit-image` to the `api` Cloud Function. Never place `LOVABLE_API_KEY` in a `VITE_` environment variable.

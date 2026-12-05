@@ -1,0 +1,6 @@
+{
+  "name": "deep-learn-stream-functions",
+  "private": true,
+  "engines": { "node": "20" },
+  "dependencies": { "firebase-functions": "^6.3.2" }
+}
